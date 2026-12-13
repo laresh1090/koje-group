@@ -1,0 +1,441 @@
+/* =========================================================================
+   Koje Group — branded email theme
+   Purple brand (#7E3BAA -> #482771), orange accent (#EB5310), Manrope body.
+   This file themes EVERY markdown mailable in the app.
+   ========================================================================= */
+
+/* Base */
+
+body,
+body *:not(html):not(style):not(br):not(tr):not(code) {
+    box-sizing: border-box;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+    position: relative;
+}
+
+body {
+    -webkit-text-size-adjust: none;
+    background-color: #f4f4f4;
+    color: #434343;
+    height: 100%;
+    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+    width: 100% !important;
+}
+
+p,
+ul,
+ol,
+blockquote {
+    line-height: 1.6;
+    text-align: left;
+    color: #434343;
+}
+
+a {
+    color: #7E3BAA;
+    text-decoration: none;
+}
+
+a img {
+    border: none;
+}
+
+/* Typography */
+
+h1 {
+    color: #1E252F;
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin-top: 0;
+    text-align: left;
+}
+
+h2 {
+    color: #1E252F;
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 0;
+    text-align: left;
+}
+
+h3 {
+    color: #1E252F;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 0;
+    text-align: left;
+}
+
+p {
+    color: #434343;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-top: 0;
+    text-align: left;
+}
+
+p.sub {
+    font-size: 13px;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Layout */
+
+.wrapper {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 100%;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.content {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 100%;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+/* Header */
+
+/* The logo row sits inside .inner-body (the white card), so it needs the same
+   horizontal padding as .content-cell. Left-aligned and small, like a letterhead:
+   centred and full-width the wordmark read as a banner rather than a sender
+   mark, and pushed the message itself further down the screen. */
+.header {
+    padding: 30px 36px 22px;
+    text-align: left;
+    border-bottom: 1px solid #efedf3;
+}
+
+.header a {
+    color: #1E252F;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.header img {
+    width: 132px;
+    max-width: 132px;
+    height: auto;
+}
+
+/* Logo */
+
+.logo {
+    height: auto;
+    width: 132px;
+    max-width: 132px;
+}
+
+/* Body */
+
+.body {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 100%;
+    background-color: #f4f4f4;
+    border-bottom: 1px solid #f4f4f4;
+    border-top: 1px solid #f4f4f4;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.inner-body {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 600px;
+    background-color: #ffffff;
+    border-color: #e8e5ee;
+    border-radius: 14px;
+    border-width: 1px;
+    box-shadow: 0 6px 24px rgba(72, 39, 113, 0.06);
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 0;
+    width: 600px;
+}
+
+/* Subcopy */
+
+.subcopy {
+    border-top: 1px solid #e8e5ee;
+    margin-top: 25px;
+    padding-top: 25px;
+}
+
+.subcopy p {
+    font-size: 13px;
+    color: #8a8a8a;
+}
+
+/* Footer */
+
+.footer {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 600px;
+    margin: 0 auto;
+    padding: 0;
+    text-align: center;
+    width: 600px;
+}
+
+.footer p {
+    color: #b7b2c2;
+    font-size: 12px;
+    text-align: center;
+}
+
+.footer a {
+    color: #b7b2c2;
+    text-decoration: underline;
+}
+
+/* Tables */
+
+.table table {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 100%;
+    margin: 30px auto;
+    width: 100%;
+}
+
+.table th {
+    border-bottom: 1px solid #edeff2;
+    margin: 0;
+    padding-bottom: 8px;
+}
+
+.table td {
+    color: #434343;
+    font-size: 15px;
+    line-height: 18px;
+    margin: 0;
+    padding: 10px 0;
+}
+
+.content-cell {
+    max-width: 100vw;
+    padding: 36px;
+}
+
+/* Buttons */
+
+.action {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 100%;
+    margin: 30px auto;
+    padding: 0;
+    text-align: center;
+    width: 100%;
+}
+
+.button {
+    -webkit-text-size-adjust: none;
+    border-radius: 50px;
+    color: #fff;
+    display: inline-block;
+    overflow: hidden;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 14px 34px;
+}
+
+.button-blue,
+.button-primary {
+    background-color: #7E3BAA;
+    border-bottom: 8px solid #7E3BAA;
+    border-left: 18px solid #7E3BAA;
+    border-right: 18px solid #7E3BAA;
+    border-top: 8px solid #7E3BAA;
+}
+
+.button-green,
+.button-success {
+    background-color: #EB5310;
+    border-bottom: 8px solid #EB5310;
+    border-left: 18px solid #EB5310;
+    border-right: 18px solid #EB5310;
+    border-top: 8px solid #EB5310;
+}
+
+.button-red,
+.button-error {
+    background-color: #EB5310;
+    border-bottom: 8px solid #EB5310;
+    border-left: 18px solid #EB5310;
+    border-right: 18px solid #EB5310;
+    border-top: 8px solid #EB5310;
+}
+
+/* Panels */
+
+.panel {
+    border-left: #7E3BAA solid 4px;
+    margin: 21px 0;
+}
+
+.panel-content {
+    background-color: #faf7fd;
+    color: #434343;
+    padding: 16px;
+}
+
+.panel-content p {
+    color: #434343;
+}
+
+.panel-item {
+    padding: 0;
+}
+
+.panel-item p:last-of-type {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* =========================================================================
+   Koje custom components
+   ========================================================================= */
+
+/* Hero */
+/* Info card (product / event row) */
+.koje-card {
+    border: 1px solid #ece9f2;
+    border-radius: 12px;
+    margin: 18px 0;
+    overflow: hidden;
+    width: 100%;
+}
+
+.koje-card-body {
+    padding: 18px 20px;
+}
+
+.koje-eyebrow {
+    display: inline-block;
+    background: #FFE9C8;
+    color: #8a4b00;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.koje-card h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: #1E252F;
+}
+
+.koje-card p {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: #6b6b6b;
+}
+
+.koje-card-link {
+    color: #7E3BAA;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+.koje-card-img {
+    width: 160px;
+    max-width: 40%;
+    background: #FFF9F4;
+}
+
+/* Testimonial band */
+.koje-testimonial {
+    background: linear-gradient(135deg, #FFF9F4 0%, #FFE9C8 100%);
+    border-radius: 12px;
+    padding: 26px 24px;
+    margin: 24px 0;
+    text-align: center;
+}
+
+.koje-stars {
+    color: #f5a623;
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.koje-testimonial .koje-quote {
+    font-style: italic;
+    color: #5a4a2e;
+    font-size: 15px;
+    line-height: 1.6;
+    text-align: center;
+    margin: 0 0 10px;
+}
+
+.koje-testimonial .koje-author {
+    font-weight: 700;
+    color: #8a4b00;
+    font-size: 13px;
+    text-align: center;
+    margin: 0;
+}
+
+/* Dark brand footer */
+.koje-footer {
+    background-color: #1E252F;
+    border-radius: 14px;
+    margin: 22px auto 0;
+    padding: 32px 28px;
+    text-align: center;
+    width: 600px;
+    max-width: 100%;
+}
+
+.koje-footer img {
+    height: 26px;
+    width: auto;
+    margin-bottom: 18px;
+}
+
+.koje-social a {
+    display: inline-block;
+    margin: 0 7px;
+    color: #cbb8e0;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.koje-footer p {
+    color: #9aa0a9;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.6;
+    margin: 6px 0;
+}
+
+.koje-footer a.koje-unsub {
+    color: #cbb8e0;
+    text-decoration: underline;
+}

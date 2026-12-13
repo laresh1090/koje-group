@@ -1,0 +1,35 @@
+# frontend/ and backend/ keep their own .gitignore for app-specific rules;
+# this file covers the repository root and anything that applies to both.
+
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+!.env.production
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Dependencies and build output
+node_modules/
+# Anchored on purpose: a bare `vendor/` would also hide
+# backend/resources/views/vendor/mail/ (the custom mail theme).
+/backend/vendor/
+.next/
+/frontend/out/
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Logs, caches and database dumps
+*.log
+.phpunit.result.cache
+*.tsbuildinfo
+*.sql
+*.sql.gz
+*.zip

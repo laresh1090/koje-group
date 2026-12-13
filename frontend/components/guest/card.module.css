@@ -1,0 +1,79 @@
+/* Koje Arms cards (home page). Quiet by default — white card, hairline border,
+   tinted icon tile — and only the hover adds colour and lift. */
+.armsCard {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: clamp(22px, 1.6vw, 30px);
+    background: var(--white);
+    border: 1px solid rgba(30, 37, 47, 0.08);
+    border-radius: 14px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.armsCard:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--ul-primary) 30%, transparent);
+    box-shadow: 0 14px 30px rgba(30, 37, 47, 0.08);
+    color: inherit;
+}
+
+.armsIcon {
+    width: 52px;
+    height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--ul-primary) 9%, #fff);
+    color: var(--ul-primary);
+    margin-bottom: 18px;
+    transition: background-color .25s ease, color .25s ease;
+}
+
+.armsIcon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.armsCard:hover .armsIcon {
+    background: var(--ul-primary);
+    color: var(--white);
+}
+
+.armsTitle {
+    font-family: var(--font-quicksand);
+    font-size: clamp(18px, 1.1vw, 21px);
+    font-weight: 700;
+    color: var(--ul-black);
+    margin-bottom: 8px;
+}
+
+.armsDescr {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ul-p);
+    margin-bottom: 18px;
+    flex-grow: 1;
+}
+
+.armsLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ul-primary);
+}
+
+.armsLink svg {
+    width: 16px;
+    height: 16px;
+    transition: transform .25s ease;
+}
+
+.armsCard:hover .armsLink svg {
+    transform: translateX(4px);
+}

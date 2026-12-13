@@ -1,0 +1,72 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# large media (do not commit videos)
+*.mkv
+*.mp4
+*.mov
+*.avi
+
+# documents dropped into the image folder (payslips, scans). public/ is served
+# to the internet, so nothing personal belongs here.
+public/assets/img/*.pdf
+public/assets/img/*.md
+
+# source archives created while porting the static templates
+*.zip
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# ...but these two carry no secrets and must be committed/deployed
+!.env.example
+!.env.production
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# Photographer's originals for the pop-up market (about 210MB, up to 4416px and
+# 6MB per file). The site serves the resized WebP set in public/images/popup/
+# and the encoded MP4s in public/videos/, both of which ARE committed. Keeping
+# the originals out of git avoids shipping 200MB to the server on every deploy;
+# they stay on disk locally for re-encoding at a different size later.
+/public/images/The POPUP Market/
+
+# ...but the encoded videos the site actually serves must be committed, or the
+# deployed site links to files that are not there. This overrides the blanket
+# *.mp4 rule above for this one directory only.
+!/public/videos/
+!/public/videos/*.mp4

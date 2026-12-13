@@ -1,0 +1,261 @@
+/* ---------- logo emblem ---------- */
+.logoWrap {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+.emblem {
+  position: absolute;
+  pointer-events: none;
+  line-height: 0;
+  animation: emblemIn 0.6s ease both;
+}
+.emblem svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+/* Positions are % of the logo, whose K mark spans roughly its first 20%. */
+.art_christmas {           /* hat on the K, tilted, tip falling back */
+  width: 19%;
+  left: -4%;
+  bottom: 48%;
+  transform: rotate(-14deg);
+}
+.art_new-year {            /* party hat on the K */
+  width: 13%;
+  left: 4%;
+  bottom: 62%;
+  transform: rotate(10deg);
+}
+.art_fathers-day {         /* fedora on the K */
+  width: 22%;
+  left: -1%;
+  bottom: 70%;
+  transform: rotate(-5deg);
+}
+.art_valentines {          /* hearts drifting up off the K */
+  width: 12%;
+  left: 13%;
+  bottom: 60%;
+  animation: emblemIn 0.6s ease both, float 3.2s ease-in-out 0.6s infinite;
+}
+.art_ramadan,
+.art_eid-al-fitr,
+.art_eid-al-adha {         /* hangs over the K and sways */
+  width: 8%;
+  left: 14.5%;
+  bottom: 52%;
+  transform-origin: 50% 0;
+  animation: emblemIn 0.6s ease both, swing 4s ease-in-out 0.6s infinite;
+}
+.art_eid-al-fitr,
+.art_eid-al-adha {
+  width: 9%;
+  left: 12.5%;
+}
+.art_easter {              /* nest of eggs at the foot of the K */
+  width: 19%;
+  left: 3%;
+  top: 62%;
+}
+.art_mothers-day {         /* bouquet leaning on the K */
+  width: 10%;
+  left: 12.5%;
+  bottom: -20%;
+  transform: rotate(10deg);
+}
+.art_black-friday {        /* shopping bag beside the K */
+  width: 10%;
+  left: 12.5%;
+  bottom: -16%;
+}
+.art_independence {        /* flag planted on top of the K */
+  width: 12%;
+  left: 2%;
+  bottom: 62%;
+}
+.art_independence :global(.koje-wave) {
+  transform-origin: 0 50%;
+  animation: wave 2.6s ease-in-out infinite;
+}
+.art_ramadan :global(.koje-glow) {
+  animation: glow 2.4s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -4px; }
+}
+@keyframes wave {
+  0%, 100% { transform: skewY(0deg) scaleX(1); }
+  50% { transform: skewY(3deg) scaleX(.96); }
+}
+@keyframes glow {
+  0%, 100% { opacity: .6; }
+  50% { opacity: 1; }
+}
+@keyframes emblemIn {
+  from { opacity: 0; translate: 0 -6px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes swing {
+  0%, 100% { rotate: -5deg; }
+  50% { rotate: 5deg; }
+}
+
+/* ---------- greeting bar ---------- */
+.bar {
+  position: relative;
+  z-index: 100;
+  background: var(--fb-bg);
+  color: var(--fb-fg);
+  padding: 9px 48px;
+  font-size: clamp(13px, 0.84vw, 15px);
+  font-weight: 600;
+  text-align: center;
+}
+.barText {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.barIcon {
+  width: 24px;
+  line-height: 0;
+  flex-shrink: 0;
+}
+.barIcon svg {
+  width: 100%;
+  height: auto;
+  max-height: 24px;
+}
+.barLink {
+  color: var(--fb-fg);
+  border-bottom: 2px solid var(--fb-accent);
+  white-space: nowrap;
+}
+.barLink:hover {
+  color: var(--fb-accent);
+}
+/* Phones: plain inline text so it wraps to at most two lines */
+@media (max-width: 575px) {
+  .bar {
+    padding: 7px 38px 7px 12px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .barText {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .barIcon {
+    display: inline-block;
+    width: 16px;
+    margin-right: 5px;
+    vertical-align: -3px;
+  }
+  .barIcon svg {
+    max-height: 16px;
+  }
+  .barLink {
+    margin-left: 6px;
+    border-bottom-width: 1px;
+  }
+}
+.barClose {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  translate: 0 -50%;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--fb-fg);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+}
+.barClose:hover {
+  background: rgba(127, 127, 127, 0.2);
+}
+
+/* ---------- Christmas snow ---------- */
+.fx {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 50;
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+.p {
+  position: absolute;
+  top: -20px;
+  width: var(--size);
+  height: var(--size);
+  animation: fall var(--dur) linear var(--delay) infinite;
+}
+.fx_snow .p {
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.12);
+  opacity: 0.9;
+}
+@keyframes fall {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(var(--sway), 50vh) rotate(180deg); }
+  100% { transform: translate(0, 105vh) rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx { display: none; }
+  .emblem,
+  .emblem :global(.koje-wave),
+  .emblem :global(.koje-glow) { animation: none; }
+}
+
+/* ---------- local preview switcher (dev only) ---------- */
+.picker {
+  position: fixed;
+  left: 50%;
+  translate: -50% 0;
+  bottom: 16px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid #e4e4e7;
+  border-radius: 999px;
+  padding: 5px 6px 5px 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ul-black);
+}
+.picker select {
+  border: 1px solid #e4e4e7;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 13px;
+  background: #fafafa;
+}
+.picker button {
+  border: 0;
+  border-radius: 999px;
+  background: var(--ul-primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 12px;
+}

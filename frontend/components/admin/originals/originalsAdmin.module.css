@@ -1,0 +1,318 @@
+/* Koje Originals admin screens. Sits on the dashboard's own .ul-admin-* and
+   .ul-sform classes; only what those do not cover lives here. */
+
+/* Status filter tabs with counts, above each desk. */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #e4e7ec;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ul-p, #555);
+  cursor: pointer;
+}
+.tab:hover {
+  border-color: var(--ul-primary, #5b2c8f);
+  color: var(--ul-primary, #5b2c8f);
+}
+.tabActive,
+.tabActive:hover {
+  background: var(--ul-primary, #5b2c8f);
+  border-color: var(--ul-primary, #5b2c8f);
+  color: #fff;
+}
+.count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.08);
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+.tabActive .count {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Small square photo in a table row. */
+.thumb {
+  width: 48px;
+  height: 60px;
+  object-fit: cover;
+  object-position: center 15%;
+  border-radius: 8px;
+  background: #f1f1f1;
+  flex-shrink: 0;
+}
+.rowMain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.muted {
+  color: var(--ul-p, #6b7280);
+  font-size: 12px;
+}
+.rowLink {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+.rowLink:hover {
+  color: var(--ul-primary, #5b2c8f);
+}
+.reorder {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.reorder button {
+  border: 1px solid #e4e7ec;
+  background: #fff;
+  border-radius: 6px;
+  width: 26px;
+  height: 20px;
+  line-height: 1;
+  font-size: 11px;
+  padding: 0;
+}
+.reorder button:disabled {
+  opacity: 0.35;
+}
+
+/* Detail pages: facts in a two-column grid. */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px 20px;
+  margin: 0;
+}
+.facts dt {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ul-p, #6b7280);
+  margin-bottom: 2px;
+}
+.facts dd {
+  margin: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.measureTable {
+  width: 100%;
+  font-size: 14px;
+}
+.measureTable td {
+  padding: 7px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+.measureTable td:last-child {
+  text-align: right;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pre {
+  white-space: pre-wrap;
+  background: #f8f7f4;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  margin: 0;
+}
+.fileList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.fileList a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #eef1f5;
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  font-size: 14px;
+}
+.fileList a:hover {
+  border-color: var(--ul-primary, #5b2c8f);
+}
+.heroPhoto {
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 15%;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.contactLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Outfit editor: photo grid. */
+.photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+}
+.photo {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f1f1f1;
+  aspect-ratio: 4 / 5;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+.photoTools {
+  position: absolute;
+  inset: auto 6px 6px 6px;
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+.photoTools button {
+  border: none;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  padding: 3px 7px;
+}
+.cover {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: var(--ul-primary, #5b2c8f);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+.addPhoto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 2px dashed #d6d9de;
+  border-radius: 12px;
+  aspect-ratio: 4 / 5;
+  cursor: pointer;
+  color: var(--ul-p, #6b7280);
+  font-size: 13px;
+  text-align: center;
+  padding: 8px;
+}
+.addPhoto:hover {
+  border-color: var(--ul-primary, #5b2c8f);
+  color: var(--ul-primary, #5b2c8f);
+}
+
+/* Repeating rows: fabrics, details, sizes. */
+.rows {
+  display: grid;
+  gap: 10px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1.4fr 1.6fr 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+}
+.rowSimple {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+.row input,
+.rowSimple input {
+  width: 100%;
+}
+.iconBtn {
+  border: 1px solid #e4e7ec;
+  background: #fff;
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ul-p, #6b7280);
+}
+.iconBtn:hover {
+  border-color: #dc3545;
+  color: #dc3545;
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.addRow {
+  margin-top: 10px;
+}
+.switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.stickyBar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 12px 0;
+  background: linear-gradient(to top, #f8f7f4 75%, rgba(248, 247, 244, 0));
+}
+.sectionHint {
+  margin: -4px 0 12px;
+  font-size: 13px;
+  color: var(--ul-p, #6b7280);
+}
+
+/* Measuring guide video preview. */
+.video {
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 12px;
+  background: #000;
+}
+
+@media (max-width: 767px) {
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
